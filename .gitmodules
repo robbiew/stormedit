@@ -1,0 +1,3 @@
+[submodule "magidoor"]
+	path = magidoor
+	url = https://git.quinnos.com/apamment/magidoor
