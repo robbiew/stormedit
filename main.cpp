@@ -94,21 +94,21 @@ int main(int argc, char **argv) {
     }
     std::vector<std::string> msg = fse->edit();
 
+    md_clr_scr();
+
     if (msg.size() == 0) {
-        md_clr_scr();
         md_printf("`bright red`Message Aborted!`white`\r\n");
         md_exit(0);
     }
 
-    FILE *fptr = fopen(msgtmp, "w");
+    FILE *fptr = fopen(msgtmp, "wb");
     if (!fptr) {
-        md_clr_scr();
         md_printf("`bright red`Error opening msgtmp for writing!`white`\r\n");
         md_exit(0);
     }
 
     for (size_t i = 0; i < msg.size(); i++) {
-        fprintf(fptr, "%s\n", msg.at(i).c_str());
+        fprintf(fptr, "%s\r\n", msg.at(i).c_str());
     }
 
     fclose(fptr);
