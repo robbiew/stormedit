@@ -61,7 +61,11 @@ int main(int argc, char **argv) {
 
         while (std::getline(file, str))
         {
-            quotelines.push_back(str);
+            if (str.at(str.size() - 1) == '\r') {
+                quotelines.push_back(str.substr(0, str.size() - 1));
+            } else {
+                quotelines.push_back(str);
+            }
         }
     }
 
@@ -72,13 +76,17 @@ int main(int argc, char **argv) {
     std::vector<std::string> msginf_data;
 
 
-    if (msgtmp != NULL) {
-        std::ifstream mfile(msgtmp);
+    if (msginf != NULL) {
+        std::ifstream mfile(msginf);
         if (mfile.is_open()) {
 
             while (std::getline(mfile, str))
             {
-                msginf_data.push_back(str);
+                if (str.at(str.size() - 1) == '\r') {
+                    msginf_data.push_back(str.substr(0, str.size() - 1));
+                } else {
+                    msginf_data.push_back(str);
+                }
             }
         }
 
